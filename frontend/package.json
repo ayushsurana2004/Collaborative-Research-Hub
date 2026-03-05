@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Frontend for Collaborative Research Hub",
   "private": true,
+  "type": "module",
   "dependencies": {
     "@tailwindcss/postcss": "^4.2.1",
     "axios": "^1.6.2",
