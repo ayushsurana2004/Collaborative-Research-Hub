@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AuthContext from '../context/AuthContext';
+import { Lock, AlertTriangle, Loader2 } from 'lucide-react';
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -37,46 +38,77 @@ const Login = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-12">
-      <div className="max-w-md mx-auto bg-white rounded-xl shadow-lg p-8">
-        <h2 className="text-2xl font-bold text-gray-800 mb-6">🔐 Login</h2>
-        {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-100 text-red-700 text-sm">{error}</div>
-        )}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none"
-              required
-            />
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-6 pt-32">
+      <div className="w-full max-w-md">
+        <div className="academic-card p-10 md:p-14 bg-white">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-lg bg-gray-50 border border-gray-200 text-academic-navy mb-6">
+              <Lock className="w-8 h-8" />
+            </div>
+            <h2 className="text-3xl font-serif text-academic-navy mb-3">Portal Authentication</h2>
+            <p className="text-gray-500 font-medium">Access the Research Hub Archive</p>
           </div>
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">Password</label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none"
-              required
-            />
+
+          {error && (
+            <div className="mb-8 p-4 bg-red-50 border border-red-100 text-red-600 rounded-lg text-sm flex items-center gap-3 animate-shake">
+              <AlertTriangle className="w-4 h-4 shrink-0" /> {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-8">
+            <div>
+              <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Institutional Email</label>
+              <input
+                type="email"
+                name="email"
+                className="input-academic"
+                placeholder="university.credential@edu"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Secure Password</label>
+              <input
+                type="password"
+                name="password"
+                className="input-academic"
+                placeholder="••••••••"
+                value={formData.password}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              className="btn-academic w-full py-4 text-sm uppercase tracking-widest font-bold mt-4"
+              disabled={loading}
+            >
+              {loading ? (
+                <span className="flex items-center justify-center gap-2">
+                  <Loader2 className="animate-spin h-5 w-5" />
+                  Verifying...
+                </span>
+              ) : 'Sign In'}
+            </button>
+          </form>
+
+          <div className="mt-10 text-center pt-8 border-t border-gray-100">
+            <p className="text-gray-500 font-medium text-sm">
+              New to the Archive?{' '}
+              <Link to="/register" className="text-academic-navy font-bold hover:underline">
+                Register Portal
+              </Link>
+            </p>
           </div>
-          <button
-            type="submit"
-            className="w-full bg-primary text-white py-2.5 rounded-lg font-semibold hover:bg-primary-dark transition disabled:opacity-50"
-            disabled={loading}
-          >
-            {loading ? 'Logging in...' : 'Login'}
-          </button>
-        </form>
-        <p className="mt-6 text-center text-gray-600">
-          Don't have an account? <Link to="/register" className="text-primary font-semibold hover:underline">Register here</Link>
-        </p>
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link to="/" className="text-gray-400 text-xs font-bold uppercase tracking-widest hover:text-academic-navy transition-colors">
+            &larr; Return to Institutional Home
+          </Link>
+        </div>
       </div>
     </div>
   );

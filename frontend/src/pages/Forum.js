@@ -2,6 +2,20 @@ import React, { useState, useEffect, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import API from '../api';
 import AuthContext from '../context/AuthContext';
+import { 
+  ArrowLeft, 
+  MessageSquare, 
+  CheckCircle, 
+  AlertTriangle, 
+  PenTool, 
+  Layout, 
+  Users, 
+  GraduationCap, 
+  Clock, 
+  ChevronDown, 
+  Sparkles,
+  Loader2
+} from 'lucide-react';
 
 const CATEGORIES = ['All', 'General Research', 'Funding', 'Publication Help', 'Research Groups'];
 
@@ -55,114 +69,172 @@ const Forum = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-8">
-      <h1 className="text-3xl font-bold text-white mb-6">🗣️ Community Forum</h1>
+    <div className="max-w-7xl mx-auto px-6 py-20 pt-32 min-h-screen bg-white">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+        <div>
+          <h1 className="text-4xl font-serif text-academic-navy tracking-tight">Institutional Forum</h1>
+          <p className="text-gray-500 mt-2 font-medium italic">Share scholarly insights, engage in academic discourse, and collaborate with peers.</p>
+        </div>
+        <Link 
+          to={user?.role === 'student' ? '/student-dashboard' : user?.role === 'professor' ? '/professor-dashboard' : '/admin-dashboard'} 
+          className="btn-academic-outline flex items-center gap-2 px-6 py-3"
+        >
+          <ArrowLeft className="w-4 h-4" /> Return to Dashboard
+        </Link>
+      </div>
+
       {message.text && (
-        <div className={`mb-4 p-3 rounded-lg ${message.type === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-700'}`}>
-          {message.text}
+        <div className={`mb-10 p-5 rounded-lg flex items-center gap-3 animate-slide-in ${
+          message.type === 'success' 
+            ? 'bg-green-50 text-green-700 border border-green-100' 
+            : 'bg-red-50 text-red-700 border border-red-100'
+        }`}>
+          <span>{message.type === 'success' ? <CheckCircle className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}</span>
+          <span className="font-medium">{message.text}</span>
         </div>
       )}
 
-      <div className="flex border-b-2 border-gray-200 mb-6">
+      {/* Academic Tabs */}
+      <div className="flex flex-wrap border-b border-gray-200 mb-12">
         <button
           onClick={() => setActiveTab('browse')}
-          className={`px-6 py-3 font-semibold border-b-2 -mb-0.5 transition ${
-            activeTab === 'browse' ? 'text-primary border-primary' : 'text-gray-500 border-transparent hover:text-gray-700'
+          className={`px-8 py-4 font-bold transition-all duration-200 text-sm border-b-2 -mb-[2px] ${
+            activeTab === 'browse'
+              ? 'border-academic-navy text-academic-navy'
+              : 'border-transparent text-gray-400 hover:text-gray-600'
           }`}
         >
-          Browse Discussions
+          Browse Scholarly Discussions
         </button>
         <button
           onClick={() => setActiveTab('new')}
-          className={`px-6 py-3 font-semibold border-b-2 -mb-0.5 transition ${
-            activeTab === 'new' ? 'text-primary border-primary' : 'text-gray-500 border-transparent hover:text-gray-700'
+          className={`px-8 py-4 font-bold transition-all duration-200 text-sm border-b-2 -mb-[2px] ${
+            activeTab === 'new'
+              ? 'border-academic-navy text-academic-navy'
+              : 'border-transparent text-gray-400 hover:text-gray-600'
           }`}
         >
-          Start a Discussion
+          Initiate New Topic
         </button>
       </div>
 
-      <div className="bg-white rounded-xl shadow-lg p-6">
+      <div className="min-h-[600px]">
         {activeTab === 'browse' && (
-          <div>
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Browse Discussions</h3>
-            <div className="mb-4">
-              <label className="block text-sm font-semibold text-gray-700 mb-1">Filter by Category</label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full max-w-xs px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none"
-              >
-                {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </div>
-            {posts.length === 0 && (
-              <p className="text-gray-500">No discussions in this category. Be the first to start one!</p>
-            )}
-            {posts.map((post) => (
-              <details key={post._id} className="border border-gray-200 rounded-lg mb-3 overflow-hidden">
-                <summary className="px-4 py-3 cursor-pointer font-medium text-gray-800 hover:bg-gray-50">
-                  📝 {post.title} — by {post.author_id?.name} ({post.author_id?.role})
-                </summary>
-                <div className="px-4 py-3 border-t border-gray-200 bg-gray-50 text-sm">
-                  <p className="text-gray-600">Category: {post.category}</p>
-                  <p className="text-gray-500">Posted: {new Date(post.createdAt).toLocaleString()}</p>
-                  <p className="mt-2 text-gray-800 whitespace-pre-wrap">{post.content}</p>
+          <div className="space-y-12">
+            <div className="max-w-xs">
+              <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Research Category Filter</label>
+              <div className="relative">
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="input-academic appearance-none cursor-pointer pr-12 font-medium"
+                >
+                  {CATEGORIES.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+                <div className="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                   <ChevronDown className="w-4 h-4" />
                 </div>
-              </details>
-            ))}
+              </div>
+            </div>
+
+            {posts.length === 0 ? (
+              <div className="text-center py-24 academic-card border-dashed bg-gray-50/30">
+                <p className="text-gray-400 font-medium italic">No active discussions were found in this repository.</p>
+              </div>
+            ) : (
+              <div className="space-y-8">
+                {posts.map((post) => (
+                  <details key={post._id} className="group academic-card overflow-hidden academic-card-hover transition-all duration-300">
+                    <summary className="px-8 py-8 cursor-pointer list-none flex justify-between items-center group-open:bg-gray-50/50">
+                      <div className="flex items-center gap-6">
+                        <div className="w-14 h-14 bg-gray-50 border border-gray-200 text-academic-navy rounded flex items-center justify-center font-serif text-2xl font-bold">
+                          {post.author_id?.name?.charAt(0)}
+                        </div>
+                        <div>
+                          <h4 className="text-2xl font-serif text-academic-navy group-hover:text-blue-900 transition-colors tracking-tight">{post.title}</h4>
+                          <p className="text-[10px] text-gray-400 mt-2 flex items-center gap-2 font-bold tracking-widest uppercase">
+                            <span className="text-academic-gold italic border-b border-academic-gold/20">{post.author_id?.name}</span> 
+                            <span className="opacity-30">|</span> 
+                            <span className="text-gray-400">{post.author_id?.role}</span>
+                            <span className="opacity-30">|</span>
+                            <span className="text-academic-gold/70">{post.category}</span>
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronDown className="text-gray-300 group-open:rotate-180 transition-transform w-5 h-5" />
+                    </summary>
+                    <div className="px-10 py-10 border-t border-gray-100 bg-gray-50/30 animate-fade-in">
+                      <p className="text-gray-700 font-serif leading-relaxed whitespace-pre-wrap text-lg italic border-l-2 border-academic-gold/30 pl-8">"{post.content}"</p>
+                      <div className="mt-10 pt-6 border-t border-gray-100 text-[9px] text-gray-400 font-bold uppercase tracking-widest flex items-center gap-3">
+                         <Clock className="w-3.5 h-3.5" />
+                        Archived: {new Date(post.createdAt).toLocaleString()}
+                      </div>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
         {activeTab === 'new' && (
-          <div>
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Start a New Discussion</h3>
-            <form onSubmit={handlePost} className="space-y-4">
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Title</label>
-                <input
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Category</label>
-                <select
-                  value={postCategory}
-                  onChange={(e) => setPostCategory(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none"
-                >
-                  {CATEGORIES.filter((c) => c !== 'All').map((c) => (
-                    <option key={c} value={c}>{c}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Content</label>
-                <textarea
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none min-h-[200px]"
-                  required
-                />
-              </div>
-              <button type="submit" className="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary-dark transition disabled:opacity-50" disabled={loading}>
-                Post Discussion
-              </button>
-            </form>
+          <div className="max-w-4xl">
+            <div className="academic-card p-10">
+              <h3 className="text-2xl font-serif text-academic-navy mb-10 flex items-center gap-3 border-b border-gray-100 pb-5">
+                <PenTool className="w-6 h-6" /> Open Scholarly Topic
+              </h3>
+              <form onSubmit={handlePost} className="space-y-10">
+                <div>
+                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Dissertation Summary / Title</label>
+                  <input
+                    type="text"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    className="input-academic"
+                    placeholder="Articulate your scholarly inquiry or topic summary..."
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Academic Category</label>
+                  <div className="relative">
+                    <select
+                      value={postCategory}
+                      onChange={(e) => setPostCategory(e.target.value)}
+                      className="input-academic appearance-none cursor-pointer pr-12 font-medium"
+                    >
+                      {CATEGORIES.filter((c) => c !== 'All').map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                    <div className="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                      <ChevronDown className="w-4 h-4" />
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Full Scholarly Abstract / Content</label>
+                  <textarea
+                    value={content}
+                    onChange={(e) => setContent(e.target.value)}
+                    className="input-academic min-h-[260px] resize-none italic"
+                    placeholder="Elaborate on your inquiry in detail. Ensure citations and scholarly references are included where necessary..."
+                    required
+                  />
+                </div>
+                <button type="submit" className="btn-academic py-4 px-12 mt-4 text-sm uppercase tracking-widest font-bold" disabled={loading}>
+                  {loading ? (
+                     <span className="flex items-center gap-2">
+                       <Loader2 className="w-5 h-5 animate-spin" /> Publishing...
+                     </span>
+                  ) : 'Publish Discussion'}
+                </button>
+              </form>
+            </div>
           </div>
         )}
-      </div>
-
-      <div className="mt-6">
-        <Link to={user?.role === 'student' ? '/student-dashboard' : user?.role === 'professor' ? '/professor-dashboard' : '/admin-dashboard'} className="text-primary font-semibold hover:underline">
-          ← Back to Dashboard
-        </Link>
       </div>
     </div>
   );
