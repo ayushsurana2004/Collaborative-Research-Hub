@@ -36,7 +36,7 @@ const ProfessorDashboard = () => {
   const fetchPending = async () => {
     try {
       const res = await API.get(`/collaborations/pending`);
-      setPendingRequests(res.data);
+      setPendingRequests(Array.isArray(res.data) ? res.data : []);
     } catch (e) {
       console.error(e);
     }
@@ -45,7 +45,7 @@ const ProfessorDashboard = () => {
   const fetchCollaborations = async () => {
     try {
       const res = await API.get(`/collaborations/active`);
-      setCollaborations(res.data);
+      setCollaborations(Array.isArray(res.data) ? res.data : []);
     } catch (e) {
       console.error(e);
     }
@@ -107,7 +107,7 @@ const ProfessorDashboard = () => {
 
       {/* Academic Tabs */}
       <div className="flex flex-wrap border-b border-gray-200 mb-12">
-        {tabs.map((tab) => (
+        {(tabs || []).map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
@@ -176,7 +176,7 @@ const ProfessorDashboard = () => {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                {pendingRequests.map((r) => (
+                {(pendingRequests || []).map((r) => (
                   <div key={r._id} className="academic-card academic-card-hover p-10 flex flex-col group">
                     <div className="flex items-start justify-between mb-8">
                       <div className="w-14 h-14 bg-gray-50 border border-gray-200 text-academic-navy rounded flex items-center justify-center font-serif text-2xl font-bold">
@@ -220,7 +220,7 @@ const ProfessorDashboard = () => {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {collaborations.map((c) => (
+                {(collaborations || []).map((c) => (
                   <div key={c._id} className="academic-card p-8 flex items-center gap-6 group academic-card-hover">
                     <div className="w-14 h-14 bg-academic-navy text-white rounded flex items-center justify-center font-serif text-2xl font-bold">
                       {c.student_id?.name?.charAt(0)}

@@ -61,7 +61,7 @@ const StudentDashboard = () => {
   const fetchRecommendations = async () => {
     try {
       const res = await API.get(`/users/recommend/professors`);
-      setRecommendations(res.data);
+      setRecommendations(Array.isArray(res.data) ? res.data : []);
     } catch (e) {
       console.error(e);
     }
@@ -70,7 +70,7 @@ const StudentDashboard = () => {
   const fetchPartners = async () => {
     try {
       const res = await API.get(`/users/find/partners`);
-      setPartners(res.data);
+      setPartners(Array.isArray(res.data) ? res.data : []);
     } catch (e) {
       console.error(e);
     }
@@ -79,7 +79,7 @@ const StudentDashboard = () => {
   const fetchCollaborations = async () => {
     try {
       const res = await API.get(`/collaborations/active`);
-      setCollaborations(res.data);
+      setCollaborations(Array.isArray(res.data) ? res.data : []);
     } catch (e) {
       console.error(e);
     }
@@ -88,7 +88,7 @@ const StudentDashboard = () => {
   const fetchPending = async () => {
     try {
       const res = await API.get(`/collaborations/pending-student`);
-      setPending(res.data);
+      setPending(Array.isArray(res.data) ? res.data : []);
     } catch (e) {
       console.error(e);
     }
@@ -113,7 +113,7 @@ const StudentDashboard = () => {
     if (!searchQuery.trim()) return;
     try {
       const res = await API.get(`/users/search/professors?query=${encodeURIComponent(searchQuery)}`);
-      setSearchProfessors(res.data);
+      setSearchProfessors(Array.isArray(res.data) ? res.data : []);
     } catch (e) {
       console.error(e);
     }
@@ -163,7 +163,7 @@ const StudentDashboard = () => {
 
       {/* Academic Tabs */}
       <div className="flex flex-wrap border-b border-gray-200 mb-12">
-        {tabs.map((tab) => (
+        {(tabs || []).map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
@@ -260,7 +260,7 @@ const StudentDashboard = () => {
                   {recommendations.length === 0 && user?.research_interests && (
                     <p className="text-gray-400 italic py-4">Querying faculty database for compatible specialists...</p>
                   )}
-                  {recommendations.map((prof) => (
+                  {(recommendations || []).map((prof) => (
                     <div key={prof._id} className="academic-card academic-card-hover p-8 flex flex-col group">
                       <div className="flex justify-between items-start mb-6">
                         <div className="w-12 h-12 rounded bg-gray-50 flex items-center justify-center text-academic-navy border border-gray-100 font-serif font-bold text-xl">
@@ -302,7 +302,7 @@ const StudentDashboard = () => {
                     <button type="submit" className="bg-academic-navy text-white px-8 py-4 transition-colors hover:bg-academic-navy-light text-xs font-bold uppercase tracking-widest">Search Directory</button>
                   </form>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {searchProfessors.map((prof) => (
+                    {(searchProfessors || []).map((prof) => (
                       <div key={prof._id} className="academic-card p-6 flex justify-between items-center group bg-gray-50/50">
                         <div>
                           <h4 className="font-serif text-lg text-academic-navy group-hover:text-blue-900 transition-colors">Prof. {prof.name}</h4>
@@ -333,7 +333,7 @@ const StudentDashboard = () => {
                 </div>
               )}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                {partners.map((p) => (
+                {(partners || []).map((p) => (
                   <div key={p._id} className="academic-card academic-card-hover p-8 flex flex-col group">
                     <div className="flex justify-between items-start mb-6">
                       <div className="w-12 h-12 rounded bg-gray-50 flex items-center justify-center text-academic-navy border border-gray-100 font-serif font-bold text-xl">
@@ -372,7 +372,7 @@ const StudentDashboard = () => {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {collaborations.map((c) => (
+                    {(collaborations || []).map((c) => (
                       <div key={c._id} className="academic-card p-8 flex items-center justify-between group">
                         <div className="flex items-center gap-6">
                           <div className="w-14 h-14 bg-academic-navy text-white rounded flex items-center justify-center font-serif text-2xl font-bold">
@@ -401,7 +401,7 @@ const StudentDashboard = () => {
                   <p className="text-gray-400 italic text-center py-10 bg-gray-50/50 rounded-lg border border-gray-100 border-dashed">No outstanding requests for research participation.</p>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {pending.map((r) => (
+                    {(pending || []).map((r) => (
                       <div key={r._id} className="academic-card p-6 flex justify-between items-center bg-gray-50/30">
                         <div>
                           <h4 className="font-serif text-lg text-academic-navy">Inquiry to {r.professor_id?.name}</h4>

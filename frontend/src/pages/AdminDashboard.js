@@ -29,7 +29,7 @@ const AdminDashboard = () => {
   const fetchHighlights = async () => {
     try {
       const res = await API.get(`/research/highlights`);
-      setHighlights(res.data);
+      setHighlights(Array.isArray(res.data) ? res.data : []);
     } catch (e) {
       console.error(e);
     }
@@ -144,7 +144,7 @@ const AdminDashboard = () => {
             </div>
           ) : (
             <div className="space-y-10">
-              {highlights.map((h) => (
+              {(highlights || []).map((h) => (
                 <div key={h._id} className="academic-card p-10 group relative transition-all duration-300">
                   <div className="flex justify-between items-start mb-6">
                     <h3 className="text-2xl font-serif text-academic-navy group-hover:text-blue-900 transition-colors tracking-tight max-w-2xl">{h.title}</h3>

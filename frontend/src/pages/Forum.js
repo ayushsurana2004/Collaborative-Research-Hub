@@ -36,7 +36,7 @@ const Forum = () => {
         ? `/forum/posts`
         : `/forum/posts?category=${encodeURIComponent(category)}`;
       const res = await API.get(url);
-      setPosts(res.data);
+      setPosts(Array.isArray(res.data) ? res.data : []);
     } catch (e) {
       console.error(e);
     }
@@ -129,7 +129,7 @@ const Forum = () => {
                   onChange={(e) => setCategory(e.target.value)}
                   className="input-academic appearance-none cursor-pointer pr-12 font-medium"
                 >
-                  {CATEGORIES.map((c) => (
+                  {(CATEGORIES || []).map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
@@ -145,7 +145,7 @@ const Forum = () => {
               </div>
             ) : (
               <div className="space-y-8">
-                {posts.map((post) => (
+                {(posts || []).map((post) => (
                   <details key={post._id} className="group academic-card overflow-hidden academic-card-hover transition-all duration-300">
                     <summary className="px-8 py-8 cursor-pointer list-none flex justify-between items-center group-open:bg-gray-50/50">
                       <div className="flex items-center gap-6">
@@ -205,7 +205,7 @@ const Forum = () => {
                       onChange={(e) => setPostCategory(e.target.value)}
                       className="input-academic appearance-none cursor-pointer pr-12 font-medium"
                     >
-                      {CATEGORIES.filter((c) => c !== 'All').map((c) => (
+                      {(CATEGORIES || []).filter((c) => c !== 'All').map((c) => (
                         <option key={c} value={c}>{c}</option>
                       ))}
                     </select>

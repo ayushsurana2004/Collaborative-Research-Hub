@@ -14,7 +14,7 @@ const Home = () => {
         ? `/research/highlights?search=${searchTerm}`
         : `/research/highlights`;
       const response = await API.get(url);
-      setHighlights(response.data);
+      setHighlights(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.error('Error fetching highlights:', error);
     } finally {
@@ -96,7 +96,7 @@ const Home = () => {
             </div>
           ) : highlights.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-              {highlights.map((highlight) => (
+              {(highlights || []).map((highlight) => (
                 <div key={highlight._id} className="academic-card academic-card-hover p-8 flex flex-col group">
                   <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-academic-gold mb-4">
                     Bulletin / {new Date(highlight.createdAt).getFullYear()}
